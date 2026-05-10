@@ -1,0 +1,375 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Poppins', sans-serif;
+  --font-display: 'DM Serif Display', serif;
+  --color-bg-primary: #0A0B0F;
+  --color-bg-surface: #141619;
+  --color-bg-elevated: #1E2228;
+  --color-felt: #1B5E3B;
+  --color-felt-light: #238c4e;
+  --color-felt-dark: #0D3A24;
+  --color-accent: #F5D061;
+  --color-accent-dim: rgba(245, 208, 97, 0.25);
+  --color-accent-warm: #D4A847;
+  --color-red-suit: #FF6B6B;
+  --color-danger: #FF6B6B;
+  --color-success: #4ADE80;
+  --color-text-primary: #F5F5F5;
+  --color-text-secondary: #a8adb5;
+  --color-text-muted: #6d737d;
+  --color-gold: #c9a84c;
+  --color-gold-dark: #8b6914;
+  --color-card-bg: #ffffff;
+  --color-card-black: #111827;
+  --color-border: rgba(255, 255, 255, 0.12);
+  --color-border-hover: rgba(255, 255, 255, 0.25);
+  --color-overlay: rgba(0, 0, 0, 0.85);
+}
+
+[data-theme="light"] {
+  --color-bg-primary: #e8ebf0;
+  --color-bg-surface: #ffffff;
+  --color-bg-elevated: #f0f2f5;
+  --color-felt: #2d8f56;
+  --color-felt-light: #3aab6a;
+  --color-felt-dark: #1e7040;
+  --color-accent: #a67800;
+  --color-accent-dim: rgba(166, 120, 0, 0.2);
+  --color-red-suit: #c81e1e;
+  --color-danger: #c81e1e;
+  --color-success: #15803d;
+  --color-text-primary: #111114;
+  --color-text-secondary: #3d3d44;
+  --color-text-muted: #6b6b76;
+  --color-gold: #8b6914;
+  --color-gold-dark: #6b4f0e;
+  --color-card-bg: #ffffff;
+  --color-card-black: #111827;
+  --color-border: rgba(0, 0, 0, 0.15);
+  --color-border-hover: rgba(0, 0, 0, 0.3);
+  --color-overlay: rgba(0, 0, 0, 0.5);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.game-viewport {
+  --player-card-w: clamp(46px, 8.6vmin, 72px);
+  --player-card-h: clamp(64px, 12vmin, 100px);
+  --community-card-w: clamp(38px, 7.1vmin, 60px);
+  --community-card-h: clamp(53px, 10vmin, 84px);
+  --medium-card-w: clamp(34px, 5.7vmin, 48px);
+  --medium-card-h: clamp(48px, 8vmin, 68px);
+  --small-card-w: clamp(26px, 4.7vmin, 36px);
+  --small-card-h: clamp(36px, 6.5vmin, 50px);
+  --avatar-size: clamp(34px, 6.2vmin, 48px);
+  --avatar-img-size: calc(var(--avatar-size) - 4px);
+  --player-panel-h: clamp(92px, 14.8vmin, 126px);
+}
+
+.game-table-shell {
+  width: min(100%, 920px, calc(max(300px, 100dvh - 24rem) * 1.9));
+}
+
+.game-rail {
+  width: min(100%, 920px, calc(max(300px, 100dvh - 24rem) * 1.9));
+}
+
+.game-community-cards {
+  transform: translateY(-6%);
+}
+
+@media (min-width: 1024px) {
+  .game-viewport {
+    --player-card-w: clamp(74px, 6.2vw, 88px);
+    --player-card-h: clamp(103px, 8.6vw, 122px);
+    --community-card-w: clamp(72px, 6.1vw, 90px);
+    --community-card-h: clamp(101px, 8.5vw, 126px);
+    --medium-card-w: clamp(54px, 4.6vw, 68px);
+    --medium-card-h: clamp(76px, 6.4vw, 95px);
+    --small-card-w: clamp(42px, 3.6vw, 54px);
+    --small-card-h: clamp(58px, 5vw, 75px);
+    --avatar-size: clamp(52px, 4.5vw, 64px);
+    --player-panel-h: clamp(118px, 10vw, 144px);
+  }
+
+  .game-community-cards {
+    transform: translateY(-4%);
+  }
+}
+
+@media (max-height: 760px) and (min-width: 768px) {
+  .game-viewport {
+    --player-card-w: clamp(58px, 9.4dvh, 74px);
+    --player-card-h: clamp(81px, 13.1dvh, 103px);
+    --community-card-w: clamp(58px, 9.2dvh, 74px);
+    --community-card-h: clamp(81px, 12.9dvh, 104px);
+    --medium-card-w: clamp(46px, 7.1dvh, 56px);
+    --medium-card-h: clamp(64px, 9.9dvh, 78px);
+    --small-card-w: clamp(34px, 5.6dvh, 44px);
+    --small-card-h: clamp(47px, 7.8dvh, 61px);
+    --avatar-size: clamp(42px, 7dvh, 54px);
+    --player-panel-h: clamp(98px, 16dvh, 120px);
+  }
+
+  .game-community-cards {
+    transform: translateY(-7%);
+  }
+}
+
+@media (max-width: 767px) {
+  .game-viewport {
+    --player-card-w: clamp(44px, 13.6vw, 56px);
+    --player-card-h: clamp(61px, 18.9vw, 78px);
+    --community-card-w: clamp(42px, 12.4vw, 54px);
+    --community-card-h: clamp(59px, 17.4vw, 76px);
+    --small-card-w: clamp(27px, 8.2vw, 34px);
+    --small-card-h: clamp(38px, 11.4vw, 47px);
+    --avatar-size: clamp(34px, 9.8vw, 42px);
+    --player-panel-h: clamp(84px, 24vw, 104px);
+  }
+
+  .game-table-shell {
+    width: min(100%, 92dvh, 560px);
+  }
+
+  .game-rail {
+    width: min(100%, 92dvh, 560px);
+  }
+
+  .game-community-cards {
+    transform: translateY(-8%);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dealCard {
+  from { opacity: 0; transform: scale(0.5) translateY(-20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes cardFlip {
+  0% { transform: perspective(400px) rotateY(90deg); opacity: 0; }
+  40% { opacity: 1; }
+  100% { transform: perspective(400px) rotateY(0deg); opacity: 1; }
+}
+
+@keyframes chipFly {
+  from { transform: translateY(0) scale(1); opacity: 1; }
+  to { transform: translateY(-20px) scale(0.7); opacity: 0; }
+}
+
+@keyframes foldCards {
+  0% { transform: translateY(0) rotateZ(0deg) scale(1); opacity: 1; }
+  60% { transform: translateY(-12px) rotateZ(-8deg) scale(0.85); opacity: 0.6; }
+  100% { transform: translateY(8px) rotateZ(-15deg) scale(0.6); opacity: 0; }
+}
+
+@keyframes emoteBubble {
+  0% { opacity: 0; transform: scale(0.7) translateY(4px); }
+  15% { opacity: 1; transform: scale(1) translateY(0); }
+  80% { opacity: 1; transform: scale(1) translateY(0); }
+  100% { opacity: 0; transform: scale(0.9) translateY(-4px); }
+}
+
+@keyframes confettiFall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+@keyframes winPulse {
+  0%, 100% { box-shadow: 0 0 12px rgba(245, 208, 97, 0.3), 0 0 24px rgba(212, 168, 71, 0.1); }
+  50% { box-shadow: 0 0 28px rgba(245, 208, 97, 0.6), 0 0 48px rgba(212, 168, 71, 0.2); }
+}
+
+@keyframes timerArc {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulseBorder {
+  0%, 100% { border-color: rgba(255, 224, 102, 0.2); }
+  50% { border-color: rgba(255, 224, 102, 0.5); }
+}
+
+@keyframes thinking {
+  0%, 80%, 100% { opacity: 0.2; }
+  40% { opacity: 1; }
+}
+
+@keyframes slotGlow {
+  0%, 100% { border-color: rgba(255, 255, 255, 0.1); }
+  50% { border-color: rgba(255, 224, 102, 0.3); }
+}
+
+@keyframes chipMove {
+  from { opacity: 0; transform: translateY(6px) scale(0.8); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-deal {
+  animation: dealCard 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.animate-win-pulse {
+  animation: winPulse 1.5s ease-in-out infinite;
+}
+
+.animate-chip-move {
+  animation: chipMove 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-pop-in {
+  animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-pulse-border {
+  animation: pulseBorder 2s ease-in-out infinite;
+}
+
+.animate-thinking span {
+  animation: thinking 1.4s infinite;
+}
+.animate-thinking span:nth-child(2) { animation-delay: 0.2s; }
+.animate-thinking span:nth-child(3) { animation-delay: 0.4s; }
+
+.animate-slot-glow {
+  animation: slotGlow 1.5s ease-in-out infinite;
+}
+
+.timer-arc {
+  background: conic-gradient(
+    var(--color-accent) 0deg,
+    var(--color-accent) 90deg,
+    transparent 90deg,
+    transparent 360deg
+  );
+  animation: timerArc 1.5s linear infinite;
+}
+
+/* Poker table felt texture */
+.felt-texture {
+  background: radial-gradient(ellipse at 50% 40%, var(--color-felt-light) 0%, var(--color-felt) 50%, var(--color-felt-dark) 100%);
+}
+.felt-green { background: radial-gradient(ellipse at 50% 40%, #238c4e 0%, #1B5E3B 50%, #0D3A24 100%); }
+.felt-blue { background: radial-gradient(ellipse at 50% 40%, #234E8C 0%, #1B3B5E 50%, #0D2440 100%); }
+.felt-red { background: radial-gradient(ellipse at 50% 40%, #8C2323 0%, #5E1B1B 50%, #400D0D 100%); }
+.felt-purple { background: radial-gradient(ellipse at 50% 40%, #4E238C 0%, #3B1B5E 50%, #240D40 100%); }
+
+/* Card back patterns */
+.card-back-classic {
+  background: var(--color-bg-surface);
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 3px,
+      rgba(128, 128, 128, 0.08) 3px,
+      rgba(128, 128, 128, 0.08) 4px
+    );
+}
+.card-back-crimson {
+  background: linear-gradient(135deg, #4a1526 0%, #8b1a3a 50%, #4a1526 100%);
+  background-image:
+    linear-gradient(135deg, #4a1526 0%, #8b1a3a 50%, #4a1526 100%),
+    repeating-linear-gradient(
+      60deg,
+      transparent,
+      transparent 4px,
+      rgba(255, 255, 255, 0.05) 4px,
+      rgba(255, 255, 255, 0.05) 5px
+    );
+}
+.card-back-ocean {
+  background: linear-gradient(135deg, #0c2d48 0%, #1a5276 50%, #0c2d48 100%);
+  background-image:
+    linear-gradient(135deg, #0c2d48 0%, #1a5276 50%, #0c2d48 100%),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 5px,
+      rgba(255, 255, 255, 0.04) 5px,
+      rgba(255, 255, 255, 0.04) 6px
+    );
+}
+
+/* Card face texture — linen with layered depth */
+.card-face {
+  background: #fffef8;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='4' height='4' fill='%23fffef8'/%3E%3Crect width='1' height='1' x='0' y='0' fill='%23f5f0e8' fill-opacity='0.4'/%3E%3Crect width='1' height='1' x='2' y='2' fill='%23f5f0e8' fill-opacity='0.3'/%3E%3C/svg%3E");
+  box-shadow:
+    0 1px 2px rgba(0,0,0,0.12),
+    0 4px 12px rgba(0,0,0,0.08),
+    inset 0 1px 0 rgba(255,255,255,0.9);
+}
+
+@keyframes goldShimmer {
+  0%, 100% { box-shadow: 0 0 8px rgba(245, 208, 97, 0.2), 0 0 16px rgba(212, 168, 71, 0.1); }
+  50% { box-shadow: 0 0 16px rgba(245, 208, 97, 0.4), 0 0 32px rgba(212, 168, 71, 0.2); }
+}
+
+.animate-gold-shimmer {
+  animation: goldShimmer 2s ease-in-out infinite;
+}
+
+.animate-card-flip {
+  animation: cardFlip 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-chip-fly {
+  animation: chipFly 0.6s ease-out forwards;
+}
+
+.animate-fold {
+  animation: foldCards 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.animate-emote {
+  animation: emoteBubble 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
